@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABACUS Print, Internet &amp; Tech Shop | Musgrave Centre, Durban</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #151f32;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #22c55e;
+      --accent-dark: #16a34a;
+      --cyan: #38bdf8;
+      --pink: #ec4899;
+      --yellow: #facc15;
+      --border: #2c3b55;
+      --brand-grad: linear-gradient(90deg, #38bdf8, #ec4899, #facc15);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1050px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Gradient Strip matching Logo */
+    .top-strip {
+      height: 4px;
+      background: var(--brand-grad);
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.96);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid transparent;
+      background: linear-gradient(#000, #000) padding-box, var(--brand-grad) border-box;
+    }
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #fff;
+    }
+    .logo span {
+      background: var(--brand-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-cta {
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    .nav-cta:hover { background: var(--accent-dark); color: #fff; }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 44px;
+      text-align: center;
+    }
+    .hero-logo {
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 18px;
+      display: block;
+      border: 3px solid transparent;
+      background: linear-gradient(#000, #000) padding-box, var(--brand-grad) border-box;
+    }
+    .badge {
+      display: inline-block;
+      background: #151f32;
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: 0.2s ease;
+    }
+    .btn-whatsapp { background: var(--accent); color: #052e16; }
+    .btn-whatsapp:hover { background: var(--accent-dark); color: #fff; }
+    .btn-email {
+      background: transparent;
+      border: 2px solid var(--cyan);
+      color: var(--cyan);
+    }
+    .btn-email:hover { background: var(--cyan); color: #0b1120; }
+    .btn-map {
+      background: transparent;
+      border: 2px solid var(--yellow);
+      color: var(--yellow);
+      margin-top: 12px;
+      padding: 10px 20px;
+      font-size: 0.95rem;
+    }
+    .btn-map:hover { background: var(--yellow); color: #0b1120; }
+
+    /* Sections */
+    section { padding: 44px 0; }
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card h3 {
+      color: var(--cyan);
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+    .card ul {
+      list-style: none;
+      color: var(--muted);
+    }
+    .card li {
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(44, 59, 85, 0.55);
+    }
+    .card li:last-child { border-bottom: none; }
+
+    /* Promo Banner */
+    .promo {
+      background: linear-gradient(135deg, #151f32, #0b1120);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      position: relative;
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 0 0 1px var(--border);
+    }
+    .promo h2 { margin-bottom: 8px; font-size: 1.5rem; }
+    .promo p { color: var(--muted); margin-bottom: 16px; }
+
+    /* Contact & Map */
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .contact-item strong {
+      display: block;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    .contact-item p,
+    .hours-list {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .hours-list { list-style: none; }
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 0;
+      border-bottom: 1px solid rgba(44, 59, 85, 0.4);
+    }
+    .hours-list li:last-child { border-bottom: none; }
+    .hours-note {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+    .map-wrap {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--card);
+    }
+    .map-wrap iframe {
+      width: 100%;
+      height: 300px;
+      border: 0;
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 24px 0 84px;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    /* Floating WhatsApp Button */
+    .wa-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 800;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 99;
+      font-size: 0.95rem;
+    }
+    .wa-float:hover {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-strip"></div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand-wrap">
+        <img class="brand-logo" src="abacus-logo.png" alt="ABACUS Print, Internet & Tech Shop Logo" />
+        <div class="logo">ABACUS <span>Print &amp; Tech</span></div>
+      </div>
+      <a class="nav-cta" href="https://wa.me/27838681761" target="_blank">WhatsApp: 083 868 1761</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-logo" src="abacus-logo.png" alt="ABACUS Logo" />
+      <div class="badge">Shop 307A, Musgrave Centre (Opposite Dischem), Durban</div>
+      <h1>Fast Printing, Document Services &amp; Trusted Tech Repairs</h1>
+      <p>
+        Same-day walk-in printing, CV &amp; PDF prep, retail tech accessories, and reliable hardware &amp; software repairs for phones, laptops, and tablets.
+      </p>
+      <div class="btn-group">
+        <a class="btn btn-whatsapp" href="https://wa.me/27838681761?text=Hi%20Abacus%2C%20I%20would%20like%20a%20quote." target="_blank">
+          Chat on WhatsApp (083 868 1761)
+        </a>
+        <a class="btn btn-email" href="mailto:abacus.musgrave@gmail.com">
+          Email Files: abacus.musgrave@gmail.com
+        </a>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2 class="section-title">Our Services</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Printing &amp; Documents</h3>
+          <ul>
+            <li>Black &amp; White and Colour Printing</li>
+            <li>Business Cards, Stickers &amp; Labels</li>
+            <li>Laminating &amp; Scanning</li>
+            <li>Typing, Formatting &amp; Editing</li>
+            <li>Translation &amp; Word/PDF Conversions</li>
+            <li>CVs, Cover Letters, Flyers &amp; Menus</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Phone, Laptop &amp; Tablet Repairs</h3>
+          <ul>
+            <li>iPhone &amp; Samsung Repairs</li>
+            <li>Redmi &amp; Huawei Servicing</li>
+            <li>Acer &amp; Dell Laptop Repairs</li>
+            <li>Hardware &amp; Software Troubleshooting</li>
+            <li>Honest, Upfront Repair Quotes</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Tech Accessories &amp; Internet</h3>
+          <ul>
+            <li>Privacy Screen Protectors</li>
+            <li>Headphones &amp; Everyday Accessories</li>
+            <li>Walk-in Internet Services</li>
+            <li>Send files via WhatsApp or Email for quick pickup</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="promo">
+        <h2>Seasonal Specials &amp; Bulk Printing</h2>
+        <p>Ask in-store or on WhatsApp about current deals — including discounts on select repairs and accessories.</p>
+        <a class="btn btn-whatsapp" href="https://wa.me/27838681761" target="_blank">Get a Quote Now</a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Visit or Contact Us</h2>
+      <div class="contact-box">
+        <div class="contact-item">
+          <strong>Location</strong>
+          <p>Shop 307A, Musgrave Centre<br>Opposite Dischem, Berea<br>Durban, South Africa</p>
+          <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=Musgrave+Centre+Berea+Durban" target="_blank">Get Directions</a>
+        </div>
+        <div class="contact-item">
+          <strong>Trading Hours</strong>
+          <ul class="hours-list">
+            <li><span>Monday – Thursday</span><span>8:00 am – 6:00 pm</span></li>
+            <li><span>Friday</span><span>8:00 am – 6:00 pm</span></li>
+            <li><span>Saturday</span><span>8:00 am – 6:00 pm</span></li>
+            <li><span>Sunday</span><span>9:00 am – 5:00 pm</span></li>
+          </ul>
+          <p class="hours-note">Hours might differ on holidays.</p>
+        </div>
+        <div class="contact-item">
+          <strong>Phone &amp; WhatsApp</strong>
+          <p><a href="tel:+27838681761">083 868 1761</a></p>
+        </div>
+        <div class="contact-item">
+          <strong>Email (For Print Files)</strong>
+          <p><a href="mailto:abacus.musgrave@gmail.com">abacus.musgrave@gmail.com</a></p>
+        </div>
+      </div>
+
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps?q=Musgrave+Centre,+Berea,+Durban,+South+Africa&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="ABACUS at Musgrave Centre Map">
+        </iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Approid 3 T/A Abacus Printing (ABACUS Print, Internet &amp; Tech Shop). All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a class="wa-float" href="https://wa.me/27838681761?text=Hi%20Abacus%2C%20I%20would%20like%20a%20quote." target="_blank">
+    💬 WhatsApp Us
+  </a>
+
+</body>
+</html>
